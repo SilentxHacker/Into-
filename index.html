@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="en" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Silent-Hacker</title>
+
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    html, body {
+
+      margin: 0;
+
+      padding: 0;
+
+      height: 100%;
+
+      background: #000;
+
+      font-family: 'Orbitron', monospace;
+
+      overflow: hidden;
+
+    }
+
+    canvas {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100vw;
+
+      height: 100vh;
+
+      z-index: 0;
+
+    }
+
+    .center-container {
+
+      position: absolute;
+
+      top: 50%;
+
+      left: 50%;
+
+      transform: translate(-50%, -50%);
+
+      z-index: 1;
+
+      text-align: center;
+
+    }
+
+    .box {
+
+      background: rgba(0, 0, 0, 0.3);
+
+      border: 2px solid #00ffcc;
+
+      border-radius: 12px;
+
+      box-shadow: 0 0 20px #00ffcc44;
+
+      padding: 30px 40px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+    }
+
+    .crown {
+
+      font-size: 48px;
+
+      margin-bottom: 20px;
+
+      text-shadow: 0 0 12px #FFD700, 0 0 20px #FFD700;
+
+    }
+
+    .banner {
+
+      margin: 10px 0;
+
+      padding: 10px 20px;
+
+      border-radius: 8px;
+
+      background: rgba(0, 255, 204, 0.05);
+
+      border: 1.5px solid #00ffcc;
+
+      color: #00ffcc;
+
+      font-size: 1em;
+
+      letter-spacing: 1px;
+
+      box-shadow: 0 0 8px #00ffcc55;
+
+      text-shadow: 0 0 6px #00ffcc;
+
+      min-width: 260px;
+
+    }
+
+    .buttons {
+
+      margin-top: 20px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 10px;
+
+    }
+
+    .btn {
+
+      background: transparent;
+
+      border: 1.5px solid #00ffcc;
+
+      color: #00ffcc;
+
+      padding: 10px 15px;
+
+      border-radius: 5px;
+
+      text-decoration: none;
+
+      transition: 0.3s;
+
+      font-family: 'Orbitron', monospace;
+
+      text-shadow: 0 0 5px #00ffcc;
+
+    }
+
+    .btn:hover {
+
+      background-color: #00ffcc22;
+
+      box-shadow: 0 0 12px #00ffcc;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="center-container">
+
+  <div class="box">
+
+    <div class="crown">👑</div>
+
+    <div class="banner">👤 Owner: TEAM SILENT HACKER</div>
+
+    <div class="banner">🧑 Name: ABDUL_HANNAN</div>
+
+    <div class="banner">🎂 Age: 17</div>
+
+    <div class="banner"> 923185994548+📞</div>
+
+    <div class="banner"> 966580764532+📞</div>
+
+    <div class="buttons">
+
+      <a href="https://whatsapp.com/channel/0029Vb6Ekr2IXnlrTR7HeN0j" class="btn" target="_blank">WhatsApp Channel</a>
+
+      <a href="https://whatsapp.com/channel/0029Vb6Ekr2IXnlrTR7HeN0j" class="btn" target="_blank">WhatsApp Channel</a>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  const canvas = document.getElementById('bgCanvas');
+
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+  }
+
+  resizeCanvas();
+
+  window.addEventListener('resize', () => {
+
+    resizeCanvas();
+
+    createClusters();
+
+  });
+
+  const clusters = [];
+
+  const clusterCount = 6;
+
+  const nodesPerCluster = 8;
+
+  const clusterRadius = 120;
+
+  const nodeSpeed = 0.7;
+
+  function createClusters() {
+
+    clusters.length = 0;
+
+    for (let c = 0; c < clusterCount; c++) {
+
+      const centerX = Math.random() * canvas.width;
+
+      const centerY = Math.random() * canvas.height;
+
+      const nodes = [];
+
+      for (let n = 0; n < nodesPerCluster; n++) {
+
+        nodes.push({
+
+          x: centerX + Math.random() * clusterRadius - clusterRadius / 2,
+
+          y: centerY + Math.random() * clusterRadius - clusterRadius / 2,
+
+          vx: (Math.random() - 0.5) * nodeSpeed,
+
+          vy: (Math.random() - 0.5) * nodeSpeed
+
+        });
+
+      }
+
+      clusters.push(nodes);
+
+    }
+
+  }
+
+  function draw() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    clusters.forEach(nodes => {
+
+      for (let i = 0; i < nodes.length; i++) {
+
+        const p = nodes[i];
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+
+        ctx.fillStyle = '#00ffcc';
+
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+
+          const q = nodes[j];
+
+          const dx = p.x - q.x;
+
+          const dy = p.y - q.y;
+
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 100) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(p.x, p.y);
+
+            ctx.lineTo(q.x, q.y);
+
+            ctx.strokeStyle = 'rgba(0, 255, 204,' + (1 - dist / 100) + ')';
+
+            ctx.stroke();
+
+          }
+
+        }
+
+      }
+
+    });
+
+    requestAnimationFrame(draw);
+
+  }
+
+  createClusters();
+
+  draw();
+
+</script>
+
+<script type='text/javascript' src='//pl26635370.profitableratecpm.com/0d/d6/68/0dd66892ae1350e1c2ac63bd9e54e111.js'></script></body>
+
+</html>
